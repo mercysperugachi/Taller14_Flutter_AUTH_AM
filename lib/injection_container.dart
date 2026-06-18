@@ -9,10 +9,13 @@ final getIt = GetIt.instance;
 
 @InjectableInit()
 Future<void> configureDependencies() async {
-  // Initialize Supabase
+  // Initialize Supabase con flujo implícito
   await Supabase.initialize(
     url: AppConstants.supabaseUrl,
     anonKey: AppConstants.supabaseAnonKey,
+    authOptions: const FlutterAuthClientOptions(
+      authFlowType: AuthFlowType.implicit, // <-- Esto arregla el enlace de Vercel
+    ),
   );
 
   // Register external dependencies
